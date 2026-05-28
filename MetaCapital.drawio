@@ -1,0 +1,358 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Página-1" id="aIXGH7oCRIA11qxdZEfW">
+    <mxGraphModel dx="1414" dy="743" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="7DAzfNJel0cSYumwGj33-3" parent="1" style="swimlane;startSize=30;fillColor=#1B3A6B;strokeColor=#0D2850;fontColor=#E8F0FC;fontStyle=1;fontSize=13;horizontal=1;" value="Usuarios" vertex="1">
+          <mxGeometry height="220" width="240" x="80" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-4" parent="7DAzfNJel0cSYumwGj33-3" style="text;strokeColor=none;fillColor=#132238;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#F39C12;fontSize=11;" value="🔑 IdUsuario (PK) · INT IDENTITY" vertex="1">
+          <mxGeometry height="26" width="240" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-5" parent="7DAzfNJel0cSYumwGj33-3" style="text;strokeColor=none;fillColor=#0D1B2E;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#C8D8E8;fontSize=11;" value="NombreUsuario · VARCHAR(60)" vertex="1">
+          <mxGeometry height="26" width="240" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-6" parent="7DAzfNJel0cSYumwGj33-3" style="text;strokeColor=none;fillColor=#132238;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#C8D8E8;fontSize=11;" value="Email · VARCHAR(100) UNIQUE" vertex="1">
+          <mxGeometry height="26" width="240" y="82" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-7" parent="7DAzfNJel0cSYumwGj33-3" style="text;strokeColor=none;fillColor=#0D1B2E;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#C8D8E8;fontSize=11;" value="PasswordHash · VARCHAR(256)" vertex="1">
+          <mxGeometry height="26" width="240" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-8" parent="7DAzfNJel0cSYumwGj33-3" style="text;strokeColor=none;fillColor=#132238;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#C8D8E8;fontSize=11;" value="Rol · VARCHAR(20) DEFAULT &#39;Usuario&#39;" vertex="1">
+          <mxGeometry height="26" width="240" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-9" parent="7DAzfNJel0cSYumwGj33-3" style="text;strokeColor=none;fillColor=#0D1B2E;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#C8D8E8;fontSize=11;" value="Activo · BIT DEFAULT 1" vertex="1">
+          <mxGeometry height="26" width="240" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-10" parent="7DAzfNJel0cSYumwGj33-3" style="text;strokeColor=none;fillColor=#132238;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#C8D8E8;fontSize=11;" value="FechaCreacion · DATETIME" vertex="1">
+          <mxGeometry height="26" width="240" y="186" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-11" parent="1" style="swimlane;startSize=30;fillColor=#1B3A6B;strokeColor=#0D2850;fontColor=#E8F0FC;fontStyle=1;fontSize=13;horizontal=1;" value="LogAccesos" vertex="1">
+          <mxGeometry height="156" width="240" x="80" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-12" parent="7DAzfNJel0cSYumwGj33-11" style="text;strokeColor=none;fillColor=#132238;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#F39C12;fontSize=11;" value="🔑 IdLog (PK) · INT IDENTITY" vertex="1">
+          <mxGeometry height="26" width="240" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-13" parent="7DAzfNJel0cSYumwGj33-11" style="text;strokeColor=none;fillColor=#0D1B2E;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#4A9FE8;fontSize=11;" value="🔗 IdUsuario (FK) · INT" vertex="1">
+          <mxGeometry height="26" width="240" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-14" parent="7DAzfNJel0cSYumwGj33-11" style="text;strokeColor=none;fillColor=#132238;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#C8D8E8;fontSize=11;" value="Fecha · DATETIME" vertex="1">
+          <mxGeometry height="26" width="240" y="82" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-15" parent="7DAzfNJel0cSYumwGj33-11" style="text;strokeColor=none;fillColor=#0D1B2E;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#C8D8E8;fontSize=11;" value="Exitoso · BIT" vertex="1">
+          <mxGeometry height="26" width="240" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-16" parent="7DAzfNJel0cSYumwGj33-11" style="text;strokeColor=none;fillColor=#132238;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#C8D8E8;fontSize=11;" value="Detalle · VARCHAR(100)" vertex="1">
+          <mxGeometry height="26" width="240" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-17" parent="1" style="swimlane;startSize=30;fillColor=#0F6E56;strokeColor=#084A3A;fontColor=#E8F0FC;fontStyle=1;fontSize=13;horizontal=1;" value="Clientes" vertex="1">
+          <mxGeometry height="234" width="240" x="420" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-18" parent="7DAzfNJel0cSYumwGj33-17" style="text;strokeColor=none;fillColor=#132238;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#F39C12;fontSize=11;" value="🔑 IdCliente (PK) · INT IDENTITY" vertex="1">
+          <mxGeometry height="26" width="240" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-19" parent="7DAzfNJel0cSYumwGj33-17" style="text;strokeColor=none;fillColor=#0D1B2E;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#C8D8E8;fontSize=11;" value="Codigo · VARCHAR(10) UNIQUE" vertex="1">
+          <mxGeometry height="26" width="240" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-20" parent="7DAzfNJel0cSYumwGj33-17" style="text;strokeColor=none;fillColor=#132238;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#C8D8E8;fontSize=11;" value="Nombres · VARCHAR(80)" vertex="1">
+          <mxGeometry height="26" width="240" y="82" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-21" parent="7DAzfNJel0cSYumwGj33-17" style="text;strokeColor=none;fillColor=#0D1B2E;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#C8D8E8;fontSize=11;" value="Apellidos · VARCHAR(80)" vertex="1">
+          <mxGeometry height="26" width="240" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-22" parent="7DAzfNJel0cSYumwGj33-17" style="text;strokeColor=none;fillColor=#132238;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#C8D8E8;fontSize=11;" value="Email · VARCHAR(100)" vertex="1">
+          <mxGeometry height="26" width="240" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-23" parent="7DAzfNJel0cSYumwGj33-17" style="text;strokeColor=none;fillColor=#0D1B2E;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#C8D8E8;fontSize=11;" value="Telefono · VARCHAR(20)" vertex="1">
+          <mxGeometry height="26" width="240" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-24" parent="7DAzfNJel0cSYumwGj33-17" style="text;strokeColor=none;fillColor=#132238;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#C8D8E8;fontSize=11;" value="PerfilRiesgo · VARCHAR(15) CHECK" vertex="1">
+          <mxGeometry height="26" width="240" y="186" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-25" parent="7DAzfNJel0cSYumwGj33-17" style="text;strokeColor=none;fillColor=#0D1B2E;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#C8D8E8;fontSize=11;" value="FechaRegistro · DATETIME  |  Activo · BIT" vertex="1">
+          <mxGeometry height="26" width="240" y="212" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-26" parent="1" style="swimlane;startSize=30;fillColor=#533AB7;strokeColor=#3A2880;fontColor=#E8F0FC;fontStyle=1;fontSize=13;horizontal=1;" value="TiposCuenta" vertex="1">
+          <mxGeometry height="130" width="240" x="420" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-27" parent="7DAzfNJel0cSYumwGj33-26" style="text;strokeColor=none;fillColor=#132238;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#F39C12;fontSize=11;" value="🔑 IdTipo (PK) · INT IDENTITY" vertex="1">
+          <mxGeometry height="26" width="240" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-28" parent="7DAzfNJel0cSYumwGj33-26" style="text;strokeColor=none;fillColor=#0D1B2E;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#C8D8E8;fontSize=11;" value="Codigo · VARCHAR(5) UNIQUE" vertex="1">
+          <mxGeometry height="26" width="240" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-29" parent="7DAzfNJel0cSYumwGj33-26" style="text;strokeColor=none;fillColor=#132238;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#C8D8E8;fontSize=11;" value="Nombre · VARCHAR(40)" vertex="1">
+          <mxGeometry height="26" width="240" y="82" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-30" parent="7DAzfNJel0cSYumwGj33-26" style="text;strokeColor=none;fillColor=#0D1B2E;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#C8D8E8;fontSize=11;" value="Descripcion · VARCHAR(200)" vertex="1">
+          <mxGeometry height="26" width="240" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-31" parent="1" style="swimlane;startSize=30;fillColor=#993556;strokeColor=#6E2040;fontColor=#E8F0FC;fontStyle=1;fontSize=13;horizontal=1;" value="Cuentas" vertex="1">
+          <mxGeometry height="364" width="270" x="760" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-32" parent="7DAzfNJel0cSYumwGj33-31" style="text;strokeColor=none;fillColor=#132238;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#F39C12;fontSize=11;" value="🔑 IdCuenta (PK) · INT IDENTITY" vertex="1">
+          <mxGeometry height="26" width="270" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-33" parent="7DAzfNJel0cSYumwGj33-31" style="text;strokeColor=none;fillColor=#0D1B2E;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#C8D8E8;fontSize=11;" value="NumeroCuenta · VARCHAR(10) UNIQUE" vertex="1">
+          <mxGeometry height="26" width="270" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-34" parent="7DAzfNJel0cSYumwGj33-31" style="text;strokeColor=none;fillColor=#132238;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#4A9FE8;fontSize=11;" value="🔗 IdCliente (FK) · INT" vertex="1">
+          <mxGeometry height="26" width="270" y="82" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-35" parent="7DAzfNJel0cSYumwGj33-31" style="text;strokeColor=none;fillColor=#0D1B2E;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#4A9FE8;fontSize=11;" value="🔗 IdTipo (FK) · INT" vertex="1">
+          <mxGeometry height="26" width="270" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-36" parent="7DAzfNJel0cSYumwGj33-31" style="text;strokeColor=none;fillColor=#132238;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#2ECC71;fontSize=11;fontStyle=1;" value="Saldo · DECIMAL(18,2)" vertex="1">
+          <mxGeometry height="26" width="270" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-37" parent="7DAzfNJel0cSYumwGj33-31" style="text;strokeColor=none;fillColor=#1B3A6B;align=center;verticalAlign=middle;fontColor=#7AB8F5;fontSize=10;fontStyle=2;" value="── Columnas según subtipo (TPH) ──" vertex="1">
+          <mxGeometry height="22" width="270" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-38" parent="7DAzfNJel0cSYumwGj33-31" style="text;strokeColor=none;fillColor=#0D1B2E;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#F39C12;fontSize=11;" value="TasaInteres · DECIMAL(6,4) NULL" vertex="1">
+          <mxGeometry height="26" width="270" y="182" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-39" parent="7DAzfNJel0cSYumwGj33-31" style="text;strokeColor=none;fillColor=#0A1218;align=left;verticalAlign=middle;spacingLeft=16;fontColor=#5A7FA8;fontSize=10;fontStyle=2;" value="  → solo CuentaAhorro" vertex="1">
+          <mxGeometry height="18" width="270" y="208" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-40" parent="7DAzfNJel0cSYumwGj33-31" style="text;strokeColor=none;fillColor=#132238;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#F39C12;fontSize=11;" value="LimiteSobregiro · DECIMAL(18,2) NULL" vertex="1">
+          <mxGeometry height="26" width="270" y="226" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-41" parent="7DAzfNJel0cSYumwGj33-31" style="text;strokeColor=none;fillColor=#0A1218;align=left;verticalAlign=middle;spacingLeft=16;fontColor=#5A7FA8;fontSize=10;fontStyle=2;" value="  → solo CuentaCorriente" vertex="1">
+          <mxGeometry height="18" width="270" y="252" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-42" parent="7DAzfNJel0cSYumwGj33-31" style="text;strokeColor=none;fillColor=#0D1B2E;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#4A9FE8;fontSize=11;" value="🔗 IdMercado (FK) · INT NULL" vertex="1">
+          <mxGeometry height="26" width="270" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-43" parent="7DAzfNJel0cSYumwGj33-31" style="text;strokeColor=none;fillColor=#0A1218;align=left;verticalAlign=middle;spacingLeft=16;fontColor=#5A7FA8;fontSize=10;fontStyle=2;" value="  → solo CuentaInversion" vertex="1">
+          <mxGeometry height="18" width="270" y="296" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-44" parent="7DAzfNJel0cSYumwGj33-31" style="text;strokeColor=none;fillColor=#132238;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#C8D8E8;fontSize=11;" value="CantidadActivos · INT NULL DEFAULT 0" vertex="1">
+          <mxGeometry height="26" width="270" y="314" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-45" parent="7DAzfNJel0cSYumwGj33-31" style="text;strokeColor=none;fillColor=#0D1B2E;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#C8D8E8;fontSize=11;" value="FechaApertura · DATETIME  |  Activa · BIT" vertex="1">
+          <mxGeometry height="26" width="270" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-46" parent="1" style="swimlane;startSize=30;fillColor=#854F0B;strokeColor=#5A3508;fontColor=#E8F0FC;fontStyle=1;fontSize=13;horizontal=1;" value="Mercados" vertex="1">
+          <mxGeometry height="208" width="250" x="1130" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-47" parent="7DAzfNJel0cSYumwGj33-46" style="text;strokeColor=none;fillColor=#132238;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#F39C12;fontSize=11;" value="🔑 IdMercado (PK) · INT IDENTITY" vertex="1">
+          <mxGeometry height="26" width="250" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-48" parent="7DAzfNJel0cSYumwGj33-46" style="text;strokeColor=none;fillColor=#0D1B2E;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#C8D8E8;fontSize=11;" value="NombreActivo · VARCHAR(50)" vertex="1">
+          <mxGeometry height="26" width="250" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-49" parent="7DAzfNJel0cSYumwGj33-46" style="text;strokeColor=none;fillColor=#132238;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#C8D8E8;fontSize=11;" value="PrecioInicial · DECIMAL(18,2)" vertex="1">
+          <mxGeometry height="26" width="250" y="82" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-50" parent="7DAzfNJel0cSYumwGj33-46" style="text;strokeColor=none;fillColor=#0D1B2E;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#2ECC71;fontSize=11;fontStyle=1;" value="PrecioActual · DECIMAL(18,2)" vertex="1">
+          <mxGeometry height="26" width="250" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-51" parent="7DAzfNJel0cSYumwGj33-46" style="text;strokeColor=none;fillColor=#132238;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#C8D8E8;fontSize=11;" value="VariacionMaxima · DECIMAL(5,4)" vertex="1">
+          <mxGeometry height="26" width="250" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-52" parent="7DAzfNJel0cSYumwGj33-46" style="text;strokeColor=none;fillColor=#0D1B2E;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#C8D8E8;fontSize=11;" value="CicloActual · INT DEFAULT 0" vertex="1">
+          <mxGeometry height="26" width="250" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-53" parent="7DAzfNJel0cSYumwGj33-46" style="text;strokeColor=none;fillColor=#132238;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#C8D8E8;fontSize=11;" value="FechaUltimoCiclo · DATETIME  |  Activo · BIT" vertex="1">
+          <mxGeometry height="26" width="250" y="186" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-54" parent="1" style="swimlane;startSize=30;fillColor=#854F0B;strokeColor=#5A3508;fontColor=#E8F0FC;fontStyle=1;fontSize=13;horizontal=1;" value="HistorialMercado" vertex="1">
+          <mxGeometry height="156" width="250" x="1130" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-55" parent="7DAzfNJel0cSYumwGj33-54" style="text;strokeColor=none;fillColor=#132238;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#F39C12;fontSize=11;" value="🔑 IdHistorial (PK) · INT IDENTITY" vertex="1">
+          <mxGeometry height="26" width="250" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-56" parent="7DAzfNJel0cSYumwGj33-54" style="text;strokeColor=none;fillColor=#0D1B2E;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#4A9FE8;fontSize=11;" value="🔗 IdMercado (FK) · INT" vertex="1">
+          <mxGeometry height="26" width="250" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-57" parent="7DAzfNJel0cSYumwGj33-54" style="text;strokeColor=none;fillColor=#132238;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#C8D8E8;fontSize=11;" value="Ciclo · INT" vertex="1">
+          <mxGeometry height="26" width="250" y="82" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-58" parent="7DAzfNJel0cSYumwGj33-54" style="text;strokeColor=none;fillColor=#0D1B2E;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#C8D8E8;fontSize=11;" value="Precio · DECIMAL(18,2)" vertex="1">
+          <mxGeometry height="26" width="250" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-59" parent="7DAzfNJel0cSYumwGj33-54" style="text;strokeColor=none;fillColor=#132238;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#C8D8E8;fontSize=11;" value="TasaVariacion · DECIMAL(8,4)  |  Fecha · DATETIME" vertex="1">
+          <mxGeometry height="26" width="250" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-60" parent="1" style="swimlane;startSize=30;fillColor=#533AB7;strokeColor=#3A2880;fontColor=#E8F0FC;fontStyle=1;fontSize=13;horizontal=1;" value="TiposTransaccion" vertex="1">
+          <mxGeometry height="130" width="250" x="1130" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-61" parent="7DAzfNJel0cSYumwGj33-60" style="text;strokeColor=none;fillColor=#132238;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#F39C12;fontSize=11;" value="🔑 IdTipoTx (PK) · INT IDENTITY" vertex="1">
+          <mxGeometry height="26" width="250" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-62" parent="7DAzfNJel0cSYumwGj33-60" style="text;strokeColor=none;fillColor=#0D1B2E;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#C8D8E8;fontSize=11;" value="Codigo · VARCHAR(10) UNIQUE" vertex="1">
+          <mxGeometry height="26" width="250" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-63" parent="7DAzfNJel0cSYumwGj33-60" style="text;strokeColor=none;fillColor=#132238;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#C8D8E8;fontSize=11;" value="Nombre · VARCHAR(40)" vertex="1">
+          <mxGeometry height="26" width="250" y="82" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-64" parent="7DAzfNJel0cSYumwGj33-60" style="text;strokeColor=none;fillColor=#0D1B2E;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#C8D8E8;fontSize=11;" value="Signo · CHAR(1) CHECK (&#39;+&#39; o &#39;-&#39;)" vertex="1">
+          <mxGeometry height="26" width="250" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-65" parent="1" style="swimlane;startSize=30;fillColor=#185FA5;strokeColor=#0C3D70;fontColor=#E8F0FC;fontStyle=1;fontSize=13;horizontal=1;" value="Transacciones" vertex="1">
+          <mxGeometry height="234" width="270" x="760" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-66" parent="7DAzfNJel0cSYumwGj33-65" style="text;strokeColor=none;fillColor=#132238;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#F39C12;fontSize=11;" value="🔑 IdTransaccion (PK) · INT IDENTITY" vertex="1">
+          <mxGeometry height="26" width="270" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-67" parent="7DAzfNJel0cSYumwGj33-65" style="text;strokeColor=none;fillColor=#0D1B2E;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#4A9FE8;fontSize=11;" value="🔗 IdCuenta (FK) · INT" vertex="1">
+          <mxGeometry height="26" width="270" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-68" parent="7DAzfNJel0cSYumwGj33-65" style="text;strokeColor=none;fillColor=#132238;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#4A9FE8;fontSize=11;" value="🔗 IdTipoTx (FK) · INT" vertex="1">
+          <mxGeometry height="26" width="270" y="82" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-69" parent="7DAzfNJel0cSYumwGj33-65" style="text;strokeColor=none;fillColor=#0D1B2E;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#2ECC71;fontSize=11;fontStyle=1;" value="Monto · DECIMAL(18,2) CHECK &gt; 0" vertex="1">
+          <mxGeometry height="26" width="270" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-70" parent="7DAzfNJel0cSYumwGj33-65" style="text;strokeColor=none;fillColor=#132238;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#C8D8E8;fontSize=11;" value="SaldoAntes · DECIMAL(18,2)" vertex="1">
+          <mxGeometry height="26" width="270" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-71" parent="7DAzfNJel0cSYumwGj33-65" style="text;strokeColor=none;fillColor=#0D1B2E;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#C8D8E8;fontSize=11;" value="SaldoDespues · DECIMAL(18,2)" vertex="1">
+          <mxGeometry height="26" width="270" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-72" parent="7DAzfNJel0cSYumwGj33-65" style="text;strokeColor=none;fillColor=#132238;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#C8D8E8;fontSize=11;" value="Concepto · VARCHAR(200)" vertex="1">
+          <mxGeometry height="26" width="270" y="186" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-73" parent="7DAzfNJel0cSYumwGj33-65" style="text;strokeColor=none;fillColor=#0D1B2E;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#C8D8E8;fontSize=11;" value="Fecha · DATETIME DEFAULT GETDATE()" vertex="1">
+          <mxGeometry height="26" width="270" y="212" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-74" parent="1" style="swimlane;startSize=30;fillColor=#3B6D11;strokeColor=#274A0B;fontColor=#E8F0FC;fontStyle=1;fontSize=13;horizontal=1;" value="Metas" vertex="1">
+          <mxGeometry height="312" width="260" x="420" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-75" parent="7DAzfNJel0cSYumwGj33-74" style="text;strokeColor=none;fillColor=#132238;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#F39C12;fontSize=11;" value="🔑 IdMeta (PK) · INT IDENTITY" vertex="1">
+          <mxGeometry height="26" width="260" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-76" parent="7DAzfNJel0cSYumwGj33-74" style="text;strokeColor=none;fillColor=#0D1B2E;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#4A9FE8;fontSize=11;" value="🔗 IdCuenta (FK) · INT" vertex="1">
+          <mxGeometry height="26" width="260" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-77" parent="7DAzfNJel0cSYumwGj33-74" style="text;strokeColor=none;fillColor=#132238;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#C8D8E8;fontSize=11;" value="Descripcion · VARCHAR(100)" vertex="1">
+          <mxGeometry height="26" width="260" y="82" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-78" parent="7DAzfNJel0cSYumwGj33-74" style="text;strokeColor=none;fillColor=#0D1B2E;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#2ECC71;fontSize=11;fontStyle=1;" value="MontoObjetivo · DECIMAL(18,2)" vertex="1">
+          <mxGeometry height="26" width="260" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-79" parent="7DAzfNJel0cSYumwGj33-74" style="text;strokeColor=none;fillColor=#132238;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#C8D8E8;fontSize=11;" value="PlazoMeses · INT" vertex="1">
+          <mxGeometry height="26" width="260" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-80" parent="7DAzfNJel0cSYumwGj33-74" style="text;strokeColor=none;fillColor=#0D1B2E;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#C8D8E8;fontSize=11;" value="DepositoMensual · DECIMAL(18,2)" vertex="1">
+          <mxGeometry height="26" width="260" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-81" parent="7DAzfNJel0cSYumwGj33-74" style="text;strokeColor=none;fillColor=#132238;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#C8D8E8;fontSize=11;" value="TasaPeriodo · DECIMAL(6,4)" vertex="1">
+          <mxGeometry height="26" width="260" y="186" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-82" parent="7DAzfNJel0cSYumwGj33-74" style="text;strokeColor=none;fillColor=#0D1B2E;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#C8D8E8;fontSize=11;" value="MetaAlcanzada · BIT  |  CiclosNecesarios · INT" vertex="1">
+          <mxGeometry height="26" width="260" y="212" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-83" parent="7DAzfNJel0cSYumwGj33-74" style="text;strokeColor=none;fillColor=#132238;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#C8D8E8;fontSize=11;" value="SaldoFinalSim · DECIMAL(18,2)" vertex="1">
+          <mxGeometry height="26" width="260" y="238" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-84" parent="7DAzfNJel0cSYumwGj33-74" style="text;strokeColor=none;fillColor=#0D1B2E;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#C8D8E8;fontSize=11;" value="DepositoSugerido · DECIMAL(18,2)" vertex="1">
+          <mxGeometry height="26" width="260" y="264" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-85" parent="7DAzfNJel0cSYumwGj33-74" style="text;strokeColor=none;fillColor=#132238;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#C8D8E8;fontSize=11;" value="EstadoMeta · VARCHAR(15) CHECK  |  FechaCreacion" vertex="1">
+          <mxGeometry height="26" width="260" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-86" parent="1" style="swimlane;startSize=30;fillColor=#3B6D11;strokeColor=#274A0B;fontColor=#E8F0FC;fontStyle=1;fontSize=13;horizontal=1;" value="CiclosMeta" vertex="1">
+          <mxGeometry height="156" width="250" x="80" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-87" parent="7DAzfNJel0cSYumwGj33-86" style="text;strokeColor=none;fillColor=#132238;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#F39C12;fontSize=11;" value="🔑 IdCiclo (PK) · INT IDENTITY" vertex="1">
+          <mxGeometry height="26" width="250" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-88" parent="7DAzfNJel0cSYumwGj33-86" style="text;strokeColor=none;fillColor=#0D1B2E;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#4A9FE8;fontSize=11;" value="🔗 IdMeta (FK) · INT" vertex="1">
+          <mxGeometry height="26" width="250" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-89" parent="7DAzfNJel0cSYumwGj33-86" style="text;strokeColor=none;fillColor=#132238;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#C8D8E8;fontSize=11;" value="NumeroCiclo · INT" vertex="1">
+          <mxGeometry height="26" width="250" y="82" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-90" parent="7DAzfNJel0cSYumwGj33-86" style="text;strokeColor=none;fillColor=#0D1B2E;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#C8D8E8;fontSize=11;" value="SaldoCiclo · DECIMAL(18,2)" vertex="1">
+          <mxGeometry height="26" width="250" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-91" parent="7DAzfNJel0cSYumwGj33-86" style="text;strokeColor=none;fillColor=#132238;align=left;verticalAlign=middle;spacingLeft=8;fontColor=#C8D8E8;fontSize=11;" value="InteresAplicado · DECIMAL(18,2)" vertex="1">
+          <mxGeometry height="26" width="250" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-92" edge="1" parent="1" source="7DAzfNJel0cSYumwGj33-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;endArrow=ERmany;endFill=0;startArrow=ERone;startFill=0;strokeColor=#4A9FE8;strokeWidth=2;fontColor=#4A9FE8;fontSize=11;" target="7DAzfNJel0cSYumwGj33-11" value="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="200" y="340" />
+              <mxPoint x="200" y="360" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-93" connectable="0" parent="7DAzfNJel0cSYumwGj33-92" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontColor=#4A9FE8;fontSize=11;" value="N" vertex="1">
+          <mxGeometry relative="1" x="0.8" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-94" edge="1" parent="1" source="7DAzfNJel0cSYumwGj33-17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;endArrow=ERmany;endFill=0;startArrow=ERone;startFill=0;strokeColor=#2ECC71;strokeWidth=2;fontColor=#2ECC71;fontSize=11;" target="7DAzfNJel0cSYumwGj33-31" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-95" connectable="0" parent="7DAzfNJel0cSYumwGj33-94" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontColor=#2ECC71;fontSize=11;" value="N" vertex="1">
+          <mxGeometry relative="1" x="0.8" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-96" edge="1" parent="1" source="7DAzfNJel0cSYumwGj33-26" style="edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.45;entryDx=0;entryDy=0;endArrow=ERmany;endFill=0;startArrow=ERone;startFill=0;strokeColor=#AFA9EC;strokeWidth=2;fontColor=#AFA9EC;fontSize=11;" target="7DAzfNJel0cSYumwGj33-31" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-97" connectable="0" parent="7DAzfNJel0cSYumwGj33-96" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontColor=#AFA9EC;fontSize=11;" value="N" vertex="1">
+          <mxGeometry relative="1" x="0.8" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-98" edge="1" parent="1" source="7DAzfNJel0cSYumwGj33-46" style="edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.7;entryDx=0;entryDy=0;endArrow=ERmany;endFill=0;startArrow=ERone;startFill=0;strokeColor=#F39C12;strokeWidth=2;fontColor=#F39C12;fontSize=11;" target="7DAzfNJel0cSYumwGj33-31" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-99" connectable="0" parent="7DAzfNJel0cSYumwGj33-98" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontColor=#F39C12;fontSize=11;" value="N" vertex="1">
+          <mxGeometry relative="1" x="0.8" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-100" edge="1" parent="1" source="7DAzfNJel0cSYumwGj33-46" style="edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;endArrow=ERmany;endFill=0;startArrow=ERone;startFill=0;strokeColor=#F39C12;strokeWidth=2;fontColor=#F39C12;fontSize=11;" target="7DAzfNJel0cSYumwGj33-54" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-101" connectable="0" parent="7DAzfNJel0cSYumwGj33-100" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontColor=#F39C12;fontSize=11;" value="N" vertex="1">
+          <mxGeometry relative="1" x="0.8" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-102" edge="1" parent="1" source="7DAzfNJel0cSYumwGj33-31" style="edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;endArrow=ERmany;endFill=0;startArrow=ERone;startFill=0;strokeColor=#E74C3C;strokeWidth=2;fontColor=#E74C3C;fontSize=11;" target="7DAzfNJel0cSYumwGj33-65" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-103" connectable="0" parent="7DAzfNJel0cSYumwGj33-102" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontColor=#E74C3C;fontSize=11;" value="N" vertex="1">
+          <mxGeometry relative="1" x="0.8" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-104" edge="1" parent="1" source="7DAzfNJel0cSYumwGj33-60" style="edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.3;entryDx=0;entryDy=0;endArrow=ERmany;endFill=0;startArrow=ERone;startFill=0;strokeColor=#AFA9EC;strokeWidth=2;fontColor=#AFA9EC;fontSize=11;" target="7DAzfNJel0cSYumwGj33-65" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-105" connectable="0" parent="7DAzfNJel0cSYumwGj33-104" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontColor=#AFA9EC;fontSize=11;" value="N" vertex="1">
+          <mxGeometry relative="1" x="0.8" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-106" edge="1" parent="1" source="7DAzfNJel0cSYumwGj33-31" style="edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.15;entryDx=0;entryDy=0;endArrow=ERmany;endFill=0;startArrow=ERone;startFill=0;strokeColor=#97C459;strokeWidth=2;fontColor=#97C459;fontSize=11;" target="7DAzfNJel0cSYumwGj33-74" value="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="900" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-107" connectable="0" parent="7DAzfNJel0cSYumwGj33-106" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontColor=#97C459;fontSize=11;" value="N" vertex="1">
+          <mxGeometry relative="1" x="0.8" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-108" edge="1" parent="1" source="7DAzfNJel0cSYumwGj33-74" style="edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;endArrow=ERmany;endFill=0;startArrow=ERone;startFill=0;strokeColor=#97C459;strokeWidth=2;fontColor=#97C459;fontSize=11;" target="7DAzfNJel0cSYumwGj33-86" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="7DAzfNJel0cSYumwGj33-109" connectable="0" parent="7DAzfNJel0cSYumwGj33-108" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontColor=#97C459;fontSize=11;" value="N" vertex="1">
+          <mxGeometry relative="1" x="0.8" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
