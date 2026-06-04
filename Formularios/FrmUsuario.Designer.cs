@@ -55,9 +55,6 @@
 			lblInfoCliente = new Label();
 			lblCliente = new Label();
 			dgvInfoCliente = new DataGridView();
-			EmailCliente = new DataGridViewTextBoxColumn();
-			CuentasActivas = new DataGridViewTextBoxColumn();
-			SaldoTotal = new DataGridViewTextBoxColumn();
 			btnCancelar = new Button();
 			btnGuardar = new Button();
 			panel1.SuspendLayout();
@@ -359,29 +356,11 @@
 			// dgvInfoCliente
 			// 
 			dgvInfoCliente.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-			dgvInfoCliente.Columns.AddRange(new DataGridViewColumn[] { EmailCliente, CuentasActivas, SaldoTotal });
 			dgvInfoCliente.Location = new Point(104, 86);
 			dgvInfoCliente.Name = "dgvInfoCliente";
 			dgvInfoCliente.RowHeadersVisible = false;
 			dgvInfoCliente.Size = new Size(454, 64);
 			dgvInfoCliente.TabIndex = 0;
-			// 
-			// EmailCliente
-			// 
-			EmailCliente.HeaderText = "Email Cliente";
-			EmailCliente.Name = "EmailCliente";
-			EmailCliente.Width = 200;
-			// 
-			// CuentasActivas
-			// 
-			CuentasActivas.HeaderText = "Cuentas Activas";
-			CuentasActivas.Name = "CuentasActivas";
-			// 
-			// SaldoTotal
-			// 
-			SaldoTotal.HeaderText = "Saldo total";
-			SaldoTotal.Name = "SaldoTotal";
-			SaldoTotal.Width = 150;
 			// 
 			// btnCancelar
 			// 
@@ -475,9 +454,6 @@
 		private DataGridView dgvInfoCliente;
 		private Label lblInfoCliente;
 		private Label lblCliente;
-		private DataGridViewTextBoxColumn EmailCliente;
-		private DataGridViewTextBoxColumn CuentasActivas;
-		private DataGridViewTextBoxColumn SaldoTotal;
 		private Button btnCancelar;
 		private Button btnGuardar;
 	}

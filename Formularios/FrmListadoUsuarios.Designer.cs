@@ -100,6 +100,7 @@
 			label3.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
 			label3.ForeColor = SystemColors.InactiveCaption;
 			label3.Location = new Point(31, 138);
+			label3.MaximumSize = new Size(400, 0);
 			label3.Name = "label3";
 			label3.Size = new Size(46, 17);
 			label3.TabIndex = 19;

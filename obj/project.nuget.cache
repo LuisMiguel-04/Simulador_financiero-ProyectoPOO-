@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "shVWbZjvCAg=",
+  "dgSpecHash": "V9RQ+BI8bLo=",
   "success": true,
-  "projectFilePath": "C:\\Users\\luism\\Downloads\\ProyectoMetaCapital_v5\\ProyectoMetaCapital\\ProyectoMetaCapital.csproj",
+  "projectFilePath": "C:\\Users\\luism\\OneDrive\\Documentos\\IUE\\POO\\ProyectoMetaCapital\\ProyectoMetaCapital.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\luism\\.nuget\\packages\\microsoft.bcl.cryptography\\9.0.13\\microsoft.bcl.cryptography.9.0.13.nupkg.sha512",
     "C:\\Users\\luism\\.nuget\\packages\\microsoft.data.sqlclient\\7.0.1\\microsoft.data.sqlclient.7.0.1.nupkg.sha512",

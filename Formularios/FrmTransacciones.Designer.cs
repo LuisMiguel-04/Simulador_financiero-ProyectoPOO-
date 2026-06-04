@@ -54,6 +54,10 @@
 			txtTransferencias = new TextBox();
 			label10 = new Label();
 			dgvClientes = new DataGridView();
+			// ── Nuevos controles para "Nuevo Movimiento" ──
+			lblCuentaMovimiento = new Label();
+			cmbCuentaMovimiento = new ComboBox();
+			btnNuevoMovimiento = new Button();
 			pnlTitulo.SuspendLayout();
 			((System.ComponentModel.ISupportInitialize)dgvClientes).BeginInit();
 			SuspendLayout();
@@ -90,65 +94,8 @@
 			label1.TabIndex = 7;
 			label1.Text = "Vista global del sistema · todos los clientes";
 			// 
-			// btnBuscar
-			// 
-			btnBuscar.BackColor = Color.FromArgb(28, 111, 212);
-			btnBuscar.FlatAppearance.BorderColor = Color.FromArgb(64, 64, 64);
-			btnBuscar.FlatAppearance.BorderSize = 0;
-			btnBuscar.FlatStyle = FlatStyle.Flat;
-			btnBuscar.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-			btnBuscar.ForeColor = Color.White;
-			btnBuscar.Location = new Point(826, 118);
-			btnBuscar.Name = "btnBuscar";
-			btnBuscar.Size = new Size(83, 28);
-			btnBuscar.TabIndex = 18;
-			btnBuscar.Text = "Buscar";
-			btnBuscar.UseVisualStyleBackColor = false;
-			btnBuscar.Click += btnBuscar_Click;
-			// 
-			// label4
-			// 
-			label4.AutoSize = true;
-			label4.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-			label4.ForeColor = SystemColors.InactiveCaption;
-			label4.Location = new Point(417, 122);
-			label4.Name = "label4";
-			label4.Size = new Size(42, 20);
-			label4.TabIndex = 24;
-			label4.Text = "Tipo:";
-			// 
-			// cmbTipo
-			// 
-			cmbTipo.FormattingEnabled = true;
-			cmbTipo.Location = new Point(476, 121);
-			cmbTipo.Name = "cmbTipo";
-			cmbTipo.Size = new Size(121, 23);
-			cmbTipo.TabIndex = 23;
-			// 
-			// label3
-			// 
-			label3.AutoSize = true;
-			label3.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-			label3.ForeColor = SystemColors.InactiveCaption;
-			label3.Location = new Point(214, 120);
-			label3.Name = "label3";
-			label3.Size = new Size(50, 20);
-			label3.TabIndex = 21;
-			label3.Text = "Hasta:";
-			// 
-			// dtpHasta
-			// 
-			dtpHasta.CalendarForeColor = SystemColors.InactiveCaption;
-			dtpHasta.CalendarMonthBackground = SystemColors.MenuHighlight;
-			dtpHasta.CalendarTitleBackColor = Color.SteelBlue;
-			dtpHasta.Format = DateTimePickerFormat.Short;
-			dtpHasta.Location = new Point(278, 120);
-			dtpHasta.Name = "dtpHasta";
-			dtpHasta.Size = new Size(109, 23);
-			dtpHasta.TabIndex = 22;
-			dtpHasta.Value = new DateTime(2026, 5, 18, 21, 9, 28, 0);
-			// 
-			// label2
+			// ── Fila 1: Filtros de búsqueda ──────────────────────────────
+			// Desde
 			// 
 			label2.AutoSize = true;
 			label2.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
@@ -171,7 +118,49 @@
 			dtpDesde.TabIndex = 20;
 			dtpDesde.Value = new DateTime(2026, 5, 18, 21, 9, 28, 0);
 			// 
-			// label5
+			// Hasta
+			// 
+			label3.AutoSize = true;
+			label3.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+			label3.ForeColor = SystemColors.InactiveCaption;
+			label3.Location = new Point(214, 120);
+			label3.Name = "label3";
+			label3.Size = new Size(50, 20);
+			label3.TabIndex = 21;
+			label3.Text = "Hasta:";
+			// 
+			// dtpHasta
+			// 
+			dtpHasta.CalendarForeColor = SystemColors.InactiveCaption;
+			dtpHasta.CalendarMonthBackground = SystemColors.MenuHighlight;
+			dtpHasta.CalendarTitleBackColor = Color.SteelBlue;
+			dtpHasta.Format = DateTimePickerFormat.Short;
+			dtpHasta.Location = new Point(278, 120);
+			dtpHasta.Name = "dtpHasta";
+			dtpHasta.Size = new Size(109, 23);
+			dtpHasta.TabIndex = 22;
+			dtpHasta.Value = new DateTime(2026, 5, 18, 21, 9, 28, 0);
+			// 
+			// Tipo
+			// 
+			label4.AutoSize = true;
+			label4.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+			label4.ForeColor = SystemColors.InactiveCaption;
+			label4.Location = new Point(417, 122);
+			label4.Name = "label4";
+			label4.Size = new Size(42, 20);
+			label4.TabIndex = 24;
+			label4.Text = "Tipo:";
+			// 
+			// cmbTipo
+			// 
+			cmbTipo.FormattingEnabled = true;
+			cmbTipo.Location = new Point(476, 121);
+			cmbTipo.Name = "cmbTipo";
+			cmbTipo.Size = new Size(121, 23);
+			cmbTipo.TabIndex = 23;
+			// 
+			// Cuenta filtro
 			// 
 			label5.AutoSize = true;
 			label5.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
@@ -190,6 +179,22 @@
 			cmbCuenta.Size = new Size(121, 23);
 			cmbCuenta.TabIndex = 25;
 			// 
+			// btnBuscar
+			// 
+			btnBuscar.BackColor = Color.FromArgb(28, 111, 212);
+			btnBuscar.FlatAppearance.BorderColor = Color.FromArgb(64, 64, 64);
+			btnBuscar.FlatAppearance.BorderSize = 0;
+			btnBuscar.FlatStyle = FlatStyle.Flat;
+			btnBuscar.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+			btnBuscar.ForeColor = Color.White;
+			btnBuscar.Location = new Point(826, 118);
+			btnBuscar.Name = "btnBuscar";
+			btnBuscar.Size = new Size(83, 28);
+			btnBuscar.TabIndex = 18;
+			btnBuscar.Text = "Buscar";
+			btnBuscar.UseVisualStyleBackColor = false;
+			btnBuscar.Click += btnBuscar_Click;
+			// 
 			// btnLimpiar
 			// 
 			btnLimpiar.BackColor = Color.Gray;
@@ -206,7 +211,8 @@
 			btnLimpiar.UseVisualStyleBackColor = false;
 			btnLimpiar.Click += btnLimpiar_Click;
 			// 
-			// label6
+			// ── Fila 2: Resumen estadístico ───────────────────────────────
+			// Registros
 			// 
 			label6.AutoSize = true;
 			label6.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
@@ -217,21 +223,13 @@
 			label6.TabIndex = 28;
 			label6.Text = "Registros:";
 			// 
-			// txtRegistros
-			// 
 			txtRegistros.Location = new Point(67, 196);
 			txtRegistros.Name = "txtRegistros";
 			txtRegistros.Size = new Size(100, 23);
 			txtRegistros.TabIndex = 29;
+			txtRegistros.ReadOnly = true;
 			// 
-			// txtMontoTotal
-			// 
-			txtMontoTotal.Location = new Point(214, 196);
-			txtMontoTotal.Name = "txtMontoTotal";
-			txtMontoTotal.Size = new Size(143, 23);
-			txtMontoTotal.TabIndex = 31;
-			// 
-			// label7
+			// Monto total
 			// 
 			label7.AutoSize = true;
 			label7.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
@@ -242,14 +240,13 @@
 			label7.TabIndex = 30;
 			label7.Text = "Monto total";
 			// 
-			// txtDepositos
+			txtMontoTotal.Location = new Point(214, 196);
+			txtMontoTotal.Name = "txtMontoTotal";
+			txtMontoTotal.Size = new Size(143, 23);
+			txtMontoTotal.TabIndex = 31;
+			txtMontoTotal.ReadOnly = true;
 			// 
-			txtDepositos.Location = new Point(394, 196);
-			txtDepositos.Name = "txtDepositos";
-			txtDepositos.Size = new Size(143, 23);
-			txtDepositos.TabIndex = 33;
-			// 
-			// label8
+			// Depósitos
 			// 
 			label8.AutoSize = true;
 			label8.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
@@ -260,14 +257,13 @@
 			label8.TabIndex = 32;
 			label8.Text = "Depósitos";
 			// 
-			// txtRetiros
+			txtDepositos.Location = new Point(394, 196);
+			txtDepositos.Name = "txtDepositos";
+			txtDepositos.Size = new Size(143, 23);
+			txtDepositos.TabIndex = 33;
+			txtDepositos.ReadOnly = true;
 			// 
-			txtRetiros.Location = new Point(567, 196);
-			txtRetiros.Name = "txtRetiros";
-			txtRetiros.Size = new Size(143, 23);
-			txtRetiros.TabIndex = 35;
-			// 
-			// label9
+			// Retiros
 			// 
 			label9.AutoSize = true;
 			label9.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
@@ -278,14 +274,13 @@
 			label9.TabIndex = 34;
 			label9.Text = "Retiros";
 			// 
-			// txtTransferencias
+			txtRetiros.Location = new Point(567, 196);
+			txtRetiros.Name = "txtRetiros";
+			txtRetiros.Size = new Size(143, 23);
+			txtRetiros.TabIndex = 35;
+			txtRetiros.ReadOnly = true;
 			// 
-			txtTransferencias.Location = new Point(731, 196);
-			txtTransferencias.Name = "txtTransferencias";
-			txtTransferencias.Size = new Size(143, 23);
-			txtTransferencias.TabIndex = 37;
-			// 
-			// label10
+			// Transferencias
 			// 
 			label10.AutoSize = true;
 			label10.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
@@ -296,14 +291,55 @@
 			label10.TabIndex = 36;
 			label10.Text = "Transferencias";
 			// 
-			// dgvClientes
+			txtTransferencias.Location = new Point(731, 196);
+			txtTransferencias.Name = "txtTransferencias";
+			txtTransferencias.Size = new Size(143, 23);
+			txtTransferencias.TabIndex = 37;
+			txtTransferencias.ReadOnly = true;
+			// 
+			// ── Fila 3: Nuevo Movimiento ──────────────────────────────────
+			// Label cuenta para movimiento
+			// 
+			lblCuentaMovimiento.AutoSize = true;
+			lblCuentaMovimiento.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+			lblCuentaMovimiento.ForeColor = Color.Lime;
+			lblCuentaMovimiento.Location = new Point(12, 232);
+			lblCuentaMovimiento.Name = "lblCuentaMovimiento";
+			lblCuentaMovimiento.Size = new Size(160, 20);
+			lblCuentaMovimiento.TabIndex = 50;
+			lblCuentaMovimiento.Text = "Cuenta para movimiento:";
+			// 
+			// cmbCuentaMovimiento
+			// 
+			cmbCuentaMovimiento.FormattingEnabled = true;
+			cmbCuentaMovimiento.Location = new Point(196, 230);
+			cmbCuentaMovimiento.Name = "cmbCuentaMovimiento";
+			cmbCuentaMovimiento.Size = new Size(280, 23);
+			cmbCuentaMovimiento.TabIndex = 51;
+			// 
+			// btnNuevoMovimiento
+			// 
+			btnNuevoMovimiento.BackColor = Color.FromArgb(15, 46, 22);
+			btnNuevoMovimiento.FlatAppearance.BorderColor = Color.FromArgb(64, 64, 64);
+			btnNuevoMovimiento.FlatAppearance.BorderSize = 0;
+			btnNuevoMovimiento.FlatStyle = FlatStyle.Flat;
+			btnNuevoMovimiento.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+			btnNuevoMovimiento.ForeColor = Color.Lime;
+			btnNuevoMovimiento.Location = new Point(500, 226);
+			btnNuevoMovimiento.Name = "btnNuevoMovimiento";
+			btnNuevoMovimiento.Size = new Size(185, 30);
+			btnNuevoMovimiento.TabIndex = 52;
+			btnNuevoMovimiento.Text = "+ Nuevo Movimiento";
+			btnNuevoMovimiento.UseVisualStyleBackColor = false;
+			btnNuevoMovimiento.Click += btnNuevoMovimiento_Click;
+			// 
+			// ── DataGridView ──────────────────────────────────────────────
 			// 
 			dgvClientes.BackgroundColor = SystemColors.Window;
 			dgvClientes.BorderStyle = BorderStyle.None;
 			dgvClientes.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
 			dgvClientes.AutoGenerateColumns = true;
-			// columns generated dynamically from SQL DataTable
-			dgvClientes.Location = new Point(31, 246);
+			dgvClientes.Location = new Point(31, 270);
 			dgvClientes.Name = "dgvClientes";
 			dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
 			dataGridViewCellStyle1.BackColor = SystemColors.Control;
@@ -320,7 +356,7 @@
 			dataGridViewCellStyle2.SelectionBackColor = Color.LightSteelBlue;
 			dataGridViewCellStyle2.SelectionForeColor = Color.LightSteelBlue;
 			dgvClientes.RowsDefaultCellStyle = dataGridViewCellStyle2;
-			dgvClientes.Size = new Size(1177, 290);
+			dgvClientes.Size = new Size(1177, 270);
 			dgvClientes.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
 			dgvClientes.TabIndex = 42;
 			// 
@@ -329,8 +365,11 @@
 			AutoScaleDimensions = new SizeF(7F, 15F);
 			AutoScaleMode = AutoScaleMode.Font;
 			BackColor = Color.FromArgb(13, 27, 46);
-			ClientSize = new Size(1222, 558);
+			ClientSize = new Size(1222, 580);
 			Controls.Add(dgvClientes);
+			Controls.Add(btnNuevoMovimiento);
+			Controls.Add(cmbCuentaMovimiento);
+			Controls.Add(lblCuentaMovimiento);
 			Controls.Add(txtTransferencias);
 			Controls.Add(label10);
 			Controls.Add(txtRetiros);
@@ -388,6 +427,9 @@
 		private TextBox txtTransferencias;
 		private Label label10;
 		private DataGridView dgvClientes;
-		// columns generated dynamically
+		// Nuevos controles para Nuevo Movimiento
+		private Label lblCuentaMovimiento;
+		private ComboBox cmbCuentaMovimiento;
+		private Button btnNuevoMovimiento;
 	}
 }

@@ -1,10 +1,22 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\luism\\Downloads\\ProyectoMetaCapital_v5\\ProyectoMetaCapital\\",
+  "WorkspaceRootPath": "C:\\Users\\luism\\OneDrive\\Documentos\\IUE\\POO\\ProyectoMetacapital\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{5F2E6F3E-19E7-4E99-F161-AE842D4CB611}|ProyectoMetaCapital.csproj|c:\\users\\luism\\downloads\\proyectometacapital_v5\\proyectometacapital\\clases\\conexiondb.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{5F2E6F3E-19E7-4E99-F161-AE842D4CB611}|ProyectoMetaCapital.csproj|solutionrelative:clases\\conexiondb.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{5F2E6F3E-19E7-4E99-F161-AE842D4CB611}|ProyectoMetaCapital.csproj|c:\\users\\luism\\onedrive\\documentos\\iue\\poo\\proyectometacapital\\formularios\\frmdashboard.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{5F2E6F3E-19E7-4E99-F161-AE842D4CB611}|ProyectoMetaCapital.csproj|solutionrelative:formularios\\frmdashboard.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5F2E6F3E-19E7-4E99-F161-AE842D4CB611}|ProyectoMetaCapital.csproj|c:\\users\\luism\\onedrive\\documentos\\iue\\poo\\proyectometacapital\\formularios\\frmdashboard.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5F2E6F3E-19E7-4E99-F161-AE842D4CB611}|ProyectoMetaCapital.csproj|solutionrelative:formularios\\frmdashboard.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5F2E6F3E-19E7-4E99-F161-AE842D4CB611}|ProyectoMetaCapital.csproj|c:\\users\\luism\\onedrive\\documentos\\iue\\poo\\proyectometacapital\\formularios\\frmdashboard.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5F2E6F3E-19E7-4E99-F161-AE842D4CB611}|ProyectoMetaCapital.csproj|solutionrelative:formularios\\frmdashboard.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5F2E6F3E-19E7-4E99-F161-AE842D4CB611}|ProyectoMetaCapital.csproj|C:\\Users\\luism\\OneDrive\\Documentos\\IUE\\POO\\ProyectoMetacapital\\formularios\\frmlistadousuarios.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{5F2E6F3E-19E7-4E99-F161-AE842D4CB611}|ProyectoMetaCapital.csproj|solutionrelative:formularios\\frmlistadousuarios.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     }
   ],
   "DocumentGroupContainers": [
@@ -14,7 +26,7 @@
       "DocumentGroups": [
         {
           "DockedHeight": 200,
-          "SelectedChildIndex": 3,
+          "SelectedChildIndex": 6,
           "Children": [
             {
               "$type": "Bookmark",
@@ -30,16 +42,52 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "ConexionDB.cs",
-              "DocumentMoniker": "C:\\Users\\luism\\Downloads\\ProyectoMetaCapital_v5\\ProyectoMetaCapital\\Clases\\ConexionDB.cs",
-              "RelativeDocumentMoniker": "Clases\\ConexionDB.cs",
-              "ToolTip": "C:\\Users\\luism\\Downloads\\ProyectoMetaCapital_v5\\ProyectoMetaCapital\\Clases\\ConexionDB.cs",
-              "RelativeToolTip": "Clases\\ConexionDB.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA==",
+              "DocumentIndex": 1,
+              "Title": "FrmDashboard.Designer.cs",
+              "DocumentMoniker": "C:\\Users\\luism\\OneDrive\\Documentos\\IUE\\POO\\ProyectoMetaCapital\\Formularios\\FrmDashboard.Designer.cs",
+              "RelativeDocumentMoniker": "Formularios\\FrmDashboard.Designer.cs",
+              "ToolTip": "C:\\Users\\luism\\OneDrive\\Documentos\\IUE\\POO\\ProyectoMetaCapital\\Formularios\\FrmDashboard.Designer.cs",
+              "RelativeToolTip": "Formularios\\FrmDashboard.Designer.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAqwB4AAAAjAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-28T02:27:10.504Z",
+              "WhenOpened": "2026-06-04T03:45:05.911Z",
               "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "FrmDashboard.cs",
+              "DocumentMoniker": "C:\\Users\\luism\\OneDrive\\Documentos\\IUE\\POO\\ProyectoMetacapital\\Formularios\\FrmDashboard.cs",
+              "RelativeDocumentMoniker": "Formularios\\FrmDashboard.cs",
+              "ToolTip": "C:\\Users\\luism\\OneDrive\\Documentos\\IUE\\POO\\ProyectoMetacapital\\Formularios\\FrmDashboard.cs",
+              "RelativeToolTip": "Formularios\\FrmDashboard.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-04T03:44:40.005Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "FrmListadoUsuarios.cs [Dise\u00F1o]",
+              "DocumentMoniker": "C:\\Users\\luism\\OneDrive\\Documentos\\IUE\\POO\\ProyectoMetacapital\\Formularios\\FrmListadoUsuarios.cs",
+              "RelativeDocumentMoniker": "Formularios\\FrmListadoUsuarios.cs",
+              "ToolTip": "C:\\Users\\luism\\OneDrive\\Documentos\\IUE\\POO\\ProyectoMetacapital\\Formularios\\FrmListadoUsuarios.cs [Dise\u00F1o]",
+              "RelativeToolTip": "Formularios\\FrmListadoUsuarios.cs [Dise\u00F1o]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-04T03:37:53.751Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "FrmDashboard.cs [Dise\u00F1o]",
+              "DocumentMoniker": "C:\\Users\\luism\\OneDrive\\Documentos\\IUE\\POO\\ProyectoMetacapital\\Formularios\\FrmDashboard.cs",
+              "RelativeDocumentMoniker": "Formularios\\FrmDashboard.cs",
+              "ToolTip": "C:\\Users\\luism\\OneDrive\\Documentos\\IUE\\POO\\ProyectoMetacapital\\Formularios\\FrmDashboard.cs [Dise\u00F1o]",
+              "RelativeToolTip": "Formularios\\FrmDashboard.cs [Dise\u00F1o]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-04T03:37:30.435Z",
+              "EditorCaption": " [Dise\u00F1o]"
             }
           ]
         }

@@ -38,7 +38,6 @@
 			Email = new DataGridViewTextBoxColumn();
 			Perfil = new DataGridViewTextBoxColumn();
 			Estado = new DataGridViewTextBoxColumn();
-			Acciones = new DataGridViewTextBoxColumn();
 			label1 = new Label();
 			grpFiltros = new GroupBox();
 			cmbCliente = new ComboBox();
@@ -68,7 +67,7 @@
 			dgvCuentas.BackgroundColor = SystemColors.Window;
 			dgvCuentas.BorderStyle = BorderStyle.None;
 			dgvCuentas.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-			dgvCuentas.Columns.AddRange(new DataGridViewColumn[] { Codigo, Nombres, Apellidos, Email, Perfil, Estado, Acciones });
+			dgvCuentas.Columns.AddRange(new DataGridViewColumn[] { Codigo, Nombres, Apellidos, Email, Perfil, Estado });
 			dgvCuentas.Location = new Point(156, 270);
 			dgvCuentas.Name = "dgvCuentas";
 			dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
@@ -125,11 +124,6 @@
 			Estado.HeaderText = "Estado";
 			Estado.Name = "Estado";
 			Estado.Width = 75;
-			// 
-			// Acciones
-			// 
-			Acciones.HeaderText = "Acciones";
-			Acciones.Name = "Acciones";
 			// 
 			// label1
 			// 
@@ -252,7 +246,6 @@
 			label2.Size = new Size(44, 15);
 			label2.TabIndex = 2;
 			label2.Text = "Cliente";
-			label2.Enter += Cuenta;
 			// 
 			// FrmCuenta
 			// 
@@ -274,8 +267,6 @@
 			PerformLayout();
 		}
 
-		private void Cuenta(object sender, EventArgs e) => throw new NotImplementedException();
-
 		#endregion
 
 		private Label lblTotal;
@@ -286,14 +277,10 @@
 		private DataGridViewTextBoxColumn Email;
 		private DataGridViewTextBoxColumn Perfil;
 		private DataGridViewTextBoxColumn Estado;
-		private DataGridViewTextBoxColumn Acciones;
 		private Label label1;
 		private GroupBox grpFiltros;
-		private Button btnNuevoCliente;
-		private TextBox txtBuscar;
 		private Button btnBuscar;
 		private ComboBox cmbEstado;
-		private ComboBox cmbPerfil;
 		private Label label4;
 		private ComboBox cmbTipoCuenta;
 		private Label label3;
