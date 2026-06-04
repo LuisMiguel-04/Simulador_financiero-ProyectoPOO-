@@ -53,31 +53,58 @@ namespace ProyectoMetaCapital.Formularios
 
 		private void CargarComboCuentas()
 		{
+			bool esAdmin = UsuarioSesion.EsAdmin();
+			int idCliente = UsuarioSesion.IdCliente;
+
 			try
 			{
 				using var conn = ConexionDB.ObtenerConexion();
 				conn.Open();
-				using var cmd = new SqlCommand(
-					@"SELECT c.IdCuenta,
-                             c.NumeroCuenta + ' — ' + cl.Nombres + ' ' + cl.Apellidos AS Descripcion
-                      FROM   Cuentas c
-                      INNER JOIN Clientes cl ON c.IdCliente = cl.IdCliente
-                      WHERE  c.Activa = 1
-                      ORDER BY c.NumeroCuenta", conn);
+
+				//si no es admin, solo muestra las cuentas del cliente logueado
+				string sqlCuentas = esAdmin
+					? @"SELECT c.IdCuenta,
+                               c.NumeroCuenta + ' — ' + cl.Nombres + ' ' + cl.Apellidos AS Descripcion
+                        FROM   Cuentas c
+                        INNER JOIN Clientes cl ON c.IdCliente = cl.IdCliente
+                        WHERE  c.Activa = 1
+                        ORDER BY c.NumeroCuenta"
+					: @"SELECT c.IdCuenta,
+                               c.NumeroCuenta + ' — ' + cl.Nombres + ' ' + cl.Apellidos AS Descripcion
+                        FROM   Cuentas c
+                        INNER JOIN Clientes cl ON c.IdCliente = cl.IdCliente
+                        WHERE  c.Activa = 1 AND c.IdCliente = @IdCliente
+                        ORDER BY c.NumeroCuenta";
+
+				using var cmd = new SqlCommand(sqlCuentas, conn);
+				if (!esAdmin) cmd.Parameters.AddWithValue("@IdCliente", idCliente);
 
 				var dt = new DataTable();
 				new SqlDataAdapter(cmd).Fill(dt);
 
+				// Combo filtro superior
 				var top = new DataTable();
 				top.Columns.Add("IdCuenta", typeof(int));
 				top.Columns.Add("Descripcion", typeof(string));
-				top.Rows.Add(0, "Todas las cuentas");
+				if (esAdmin) top.Rows.Add(0, "Todas las cuentas");
 				foreach (DataRow r in dt.Rows) top.ImportRow(r);
 
 				cmbCuenta.DataSource = top;
 				cmbCuenta.DisplayMember = "Descripcion";
 				cmbCuenta.ValueMember = "IdCuenta";
 				cmbCuenta.SelectedIndex = 0;
+
+				// Combo para nuevo movimiento
+				var top2 = new DataTable();
+				top2.Columns.Add("IdCuenta", typeof(int));
+				top2.Columns.Add("Descripcion", typeof(string));
+				foreach (DataRow r in dt.Rows) top2.ImportRow(r);
+
+				cmbCuentaMovimiento.DataSource = top2;
+				cmbCuentaMovimiento.DisplayMember = "Descripcion";
+				cmbCuentaMovimiento.ValueMember = "IdCuenta";
+				if (cmbCuentaMovimiento.Items.Count > 0)
+					cmbCuentaMovimiento.SelectedIndex = 0;
 			}
 			catch (Exception ex)
 			{
@@ -88,9 +115,12 @@ namespace ProyectoMetaCapital.Formularios
 
 		private void CargarTransacciones()
 		{
+			bool esAdmin = UsuarioSesion.EsAdmin();
+			int idCliente = UsuarioSesion.IdCliente;
 			int idCuenta = cmbCuenta.SelectedValue is int vc ? vc : 0;
 			int idTipoFiltro = cmbTipo.SelectedValue is int vt ? vt : -1;
 
+			//agregar filtro por IdCliente cuando no es admin
 			string sql = @"
                 SELECT t.IdTransaccion                    AS ID,
                        c.NumeroCuenta                     AS Cuenta,
@@ -109,6 +139,7 @@ namespace ProyectoMetaCapital.Formularios
                 WHERE  (@IdCuenta = 0  OR t.IdCuenta = @IdCuenta)
                   AND  (@IdTipo   = -1 OR t.IdTipoTx = @IdTipo)
                   AND  t.Fecha BETWEEN @Desde AND @Hasta
+                  AND  (@EsAdmin = 1   OR c.IdCliente = @IdCliente)
                 ORDER BY t.Fecha DESC";
 
 			try
@@ -120,6 +151,8 @@ namespace ProyectoMetaCapital.Formularios
 				cmd.Parameters.AddWithValue("@IdTipo", idTipoFiltro);
 				cmd.Parameters.AddWithValue("@Desde", dtpDesde.Value.Date);
 				cmd.Parameters.AddWithValue("@Hasta", dtpHasta.Value.Date.AddDays(1).AddSeconds(-1));
+				cmd.Parameters.AddWithValue("@EsAdmin", esAdmin ? 1 : 0);
+				cmd.Parameters.AddWithValue("@IdCliente", idCliente);
 
 				var da = new SqlDataAdapter(cmd);
 				var dt = new DataTable();
@@ -136,6 +169,7 @@ namespace ProyectoMetaCapital.Formularios
 				FormatCol("Saldo Nuevo", "C0");
 				FormatCol("Fecha", "dd/MM/yyyy HH:mm");
 
+				dgvClientes.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
 				ActualizarResumen(dt);
 			}
 			catch (Exception ex)
@@ -154,7 +188,6 @@ namespace ProyectoMetaCapital.Formularios
 			{
 				decimal m = row["Monto"] == DBNull.Value ? 0 : Convert.ToDecimal(row["Monto"]);
 				total += m;
-
 				if (haySigno)
 				{
 					string signo = row["Signo"]?.ToString() ?? "";
@@ -165,9 +198,9 @@ namespace ProyectoMetaCapital.Formularios
 
 			txtRegistros.Text = dt.Rows.Count.ToString();
 			txtMontoTotal.Text = total.ToString("C0");
-			txtDepositos.Text = entradas.ToString("C0");   
-			txtRetiros.Text = salidas.ToString("C0");    
-			txtTransferencias.Text = (entradas - salidas).ToString("C0"); 
+			txtDepositos.Text = entradas.ToString("C0");
+			txtRetiros.Text = salidas.ToString("C0");
+			txtTransferencias.Text = (entradas - salidas).ToString("C0");
 		}
 
 		private void FormatCol(string col, string fmt)
@@ -185,6 +218,49 @@ namespace ProyectoMetaCapital.Formularios
 			dtpDesde.Value = DateTime.Today.AddMonths(-1);
 			dtpHasta.Value = DateTime.Today;
 			CargarTransacciones();
+		}
+
+		private void btnNuevoMovimiento_Click(object sender, EventArgs e)
+		{
+			if (cmbCuentaMovimiento.SelectedValue is not int idCuenta || idCuenta <= 0)
+			{
+				MessageBox.Show(
+					"Seleccione una cuenta en el combo 'Cuenta para movimiento' antes de continuar.",
+					"Seleccione cuenta", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+				cmbCuentaMovimiento.Focus();
+				return;
+			}
+
+			//verificar si la cuenta seleccionada es de inversión
+			try
+			{
+				using var conn = ConexionDB.ObtenerConexion();
+				conn.Open();
+				using var cmd = new SqlCommand(
+					@"SELECT tc.Codigo FROM Cuentas c
+                      INNER JOIN TiposCuenta tc ON c.IdTipo = tc.IdTipo
+                      WHERE c.IdCuenta = @Id", conn);
+				cmd.Parameters.AddWithValue("@Id", idCuenta);
+				string codigo = cmd.ExecuteScalar()?.ToString() ?? "";
+
+				if (codigo.ToUpper() == "INV")
+				{
+					MessageBox.Show(
+						"Las cuentas de Inversión no permiten retiros, depósitos ni transferencias manuales.\n\n" +
+						"Use el módulo 'Inversiones' para operar con activos.",
+						"Cuenta de inversión", MessageBoxButtons.OK, MessageBoxIcon.Information);
+					return;
+				}
+			}
+			catch { }
+
+			string numCuenta = cmbCuentaMovimiento.Text;
+			using var dlg = new FrmNuevoMovimiento(idCuenta, numCuenta);
+			if (dlg.ShowDialog() == DialogResult.OK)
+			{
+				CargarComboCuentas();
+				CargarTransacciones();
+			}
 		}
 	}
 }

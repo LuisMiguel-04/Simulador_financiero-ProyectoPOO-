@@ -45,17 +45,32 @@ namespace ProyectoMetaCapital.Formularios
 				using var conn = ConexionDB.ObtenerConexion();
 				conn.Open();
 
-				// BUG CORREGIDO: faltaba alias "NombreCompleto", DataSource no se asignaba a cmbCliente
-				using var cmd = new SqlCommand(
-					"SELECT IdCliente, Nombres + ' ' + Apellidos AS NombreCompleto " +
-					"FROM Clientes WHERE Activo = 1 ORDER BY Nombres",
-					conn);
+				bool esAdmin = UsuarioSesion.EsAdmin();
+				int idCliente = UsuarioSesion.IdCliente;
+
+				// si no es admin, solo carga el cliente vinculado a la sesión
+				string sql = esAdmin
+					? "SELECT IdCliente, Nombres + ' ' + Apellidos AS NombreCompleto " +
+					  "FROM Clientes WHERE Activo = 1 ORDER BY Nombres"
+					: "SELECT IdCliente, Nombres + ' ' + Apellidos AS NombreCompleto " +
+					  "FROM Clientes WHERE Activo = 1 AND IdCliente = @IdCliente ORDER BY Nombres";
+
+				using var cmd = new SqlCommand(sql, conn);
+				if (!esAdmin) cmd.Parameters.AddWithValue("@IdCliente", idCliente);
+
 				var dt = new DataTable();
 				new SqlDataAdapter(cmd).Fill(dt);
 
-				cmbCliente.DataSource = dt;                  // BUG CORREGIDO: faltaba esta línea
-				cmbCliente.DisplayMember = "NombreCompleto";    // BUG CORREGIDO: era "Nombre" (sin s)
-				cmbCliente.ValueMember = "IdCliente";         // BUG CORREGIDO: se asignaba a cmbTipoCuenta
+				cmbCliente.DataSource = dt;
+				cmbCliente.DisplayMember = "NombreCompleto";
+				cmbCliente.ValueMember = "IdCliente";
+
+				// Si solo hay un cliente, preseleccionarlo y deshabilitar el combo
+				if (!esAdmin)
+				{
+					cmbCliente.SelectedIndex = 0;
+					cmbCliente.Enabled = false;
+				}
 			}
 			catch (Exception ex)
 			{
@@ -94,7 +109,6 @@ namespace ProyectoMetaCapital.Formularios
 				using var conn = ConexionDB.ObtenerConexion();
 				conn.Open();
 
-				// BUG CORREGIDO: "FORM" → "FROM"  y "Activos" → columna de estado (ajustar según BD)
 				using var cmd = new SqlCommand(
 					"SELECT IdMercado, NombreActivo FROM Mercados WHERE Activo = 1", conn);
 				var dt = new DataTable();
@@ -127,8 +141,6 @@ namespace ProyectoMetaCapital.Formularios
 				using var conn = ConexionDB.ObtenerConexion();
 				conn.Open();
 
-				// BUG CORREGIDO: faltaba coma en SUBSTRING(NumeroCuenta, 5, 10)
-				// BUG CORREGIDO: "NumeroCuentas" → "NumeroCuenta"
 				using var cmd = new SqlCommand(
 					"SELECT ISNULL(MAX(CAST(SUBSTRING(NumeroCuenta, 5, 10) AS INT)), 0) + 1 " +
 					"FROM Cuentas WHERE NumeroCuenta LIKE @Prefijo + '%'",
@@ -272,9 +284,6 @@ namespace ProyectoMetaCapital.Formularios
 				}
 				else
 				{
-					// BUG CORREGIDO: el UPDATE original usaba nombres de variables literales
-					// (idTipo, saldo, etc.) en lugar de parámetros SQL (@IdTipo, @Saldo…)
-					// y también tenía "CantidadActivo" sin 's'
 					sql = @"UPDATE Cuentas SET 
 						IdCliente        = @IdCli,
 						IdTipo           = @IdTipo,

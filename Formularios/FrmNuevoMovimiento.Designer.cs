@@ -68,6 +68,7 @@
 			btnSalir.TabIndex = 17;
 			btnSalir.Text = "X";
 			btnSalir.UseVisualStyleBackColor = false;
+			btnSalir.Click += btnCancelar_Click;
 			// 
 			// lblCuenta
 			// 
@@ -166,7 +167,6 @@
 			btnGuardar.Text = "Guardar";
 			btnGuardar.UseVisualStyleBackColor = false;
 			btnGuardar.Click += btnGuardar_Click;
-			btnSalir.Click   += btnCancelar_Click;
 			// 
 			// btnCancelar
 			// 
@@ -201,6 +201,7 @@
 			Controls.Add(panel1);
 			Name = "FrmNuevoMovimiento";
 			Text = "FrmNuevoMovimiento";
+			Load += FrmNuevoMovimiento_Load;
 			panel1.ResumeLayout(false);
 			panel1.PerformLayout();
 			ResumeLayout(false);

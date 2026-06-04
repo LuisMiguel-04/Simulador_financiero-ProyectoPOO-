@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\luism\\Downloads\\ProyectoMetaCapital_v5\\ProyectoMetaCapital\\ProyectoMetaCapital.csproj": {}
+    "C:\\Users\\luism\\OneDrive\\Documentos\\IUE\\POO\\ProyectoMetaCapital\\ProyectoMetaCapital.csproj": {}
   },
   "projects": {
-    "C:\\Users\\luism\\Downloads\\ProyectoMetaCapital_v5\\ProyectoMetaCapital\\ProyectoMetaCapital.csproj": {
+    "C:\\Users\\luism\\OneDrive\\Documentos\\IUE\\POO\\ProyectoMetaCapital\\ProyectoMetaCapital.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\luism\\Downloads\\ProyectoMetaCapital_v5\\ProyectoMetaCapital\\ProyectoMetaCapital.csproj",
+        "projectUniqueName": "C:\\Users\\luism\\OneDrive\\Documentos\\IUE\\POO\\ProyectoMetaCapital\\ProyectoMetaCapital.csproj",
         "projectName": "ProyectoMetaCapital",
-        "projectPath": "C:\\Users\\luism\\Downloads\\ProyectoMetaCapital_v5\\ProyectoMetaCapital\\ProyectoMetaCapital.csproj",
+        "projectPath": "C:\\Users\\luism\\OneDrive\\Documentos\\IUE\\POO\\ProyectoMetaCapital\\ProyectoMetaCapital.csproj",
         "packagesPath": "C:\\Users\\luism\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\luism\\Downloads\\ProyectoMetaCapital_v5\\ProyectoMetaCapital\\obj\\",
+        "outputPath": "C:\\Users\\luism\\OneDrive\\Documentos\\IUE\\POO\\ProyectoMetaCapital\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\luism\\AppData\\Roaming\\NuGet\\NuGet.Config",

@@ -56,12 +56,10 @@ namespace ProyectoMetaCapital.Formularios
 				using var conn = ConexionDB.ObtenerConexion();
 				conn.Open();
 
-				// BUG CORREGIDO: "RROM" → "FROM"
 				var cmd = new SqlCommand("SELECT ISNULL(MAX(IdCliente), 0) + 1 FROM Clientes", conn);
 
 				int siguiente = Convert.ToInt32(cmd.ExecuteScalar());
 
-				// BUG CORREGIDO: tenía espacio entre "CLI-" y el número ("CLI- 001")
 				txtCodigo.Text = $"CLI-{siguiente:D3}";
 			}
 			catch
@@ -101,7 +99,6 @@ namespace ProyectoMetaCapital.Formularios
 
 		private void LlenarCampos(DataTable dt, int index)
 		{
-			// BUG CORREGIDO: txtCodigo usaba la columna "Nombres" en lugar de "Codigo"
 			txtCodigo.Text = dt.Rows[index]["Codigo"].ToString();
 			txtNombres.Text = dt.Rows[index]["Nombres"].ToString();
 			txtApellidos.Text = dt.Rows[index]["Apellidos"].ToString();
@@ -110,7 +107,6 @@ namespace ProyectoMetaCapital.Formularios
 
 			string perfil = dt.Rows[index]["PerfilRiesgo"].ToString();
 
-			// BUG CORREGIDO: "cmbPerfil.SelectedItem = cmbPerfil" → buscar el valor correcto
 			int idx = cmbPerfil.Items.IndexOf(perfil);
 			cmbPerfil.SelectedIndex = idx >= 0 ? idx : 0;
 
@@ -133,7 +129,6 @@ namespace ProyectoMetaCapital.Formularios
 				txtApellidos.Focus();
 				return false;
 			}
-			// BUG CORREGIDO: el mensaje decía "Email no válido" pero validaba el ComboBox de perfil
 			if (cmbPerfil.SelectedIndex == -1)
 			{
 				MessageBox.Show("Seleccione un perfil de riesgo.", "Validación",
@@ -174,14 +169,12 @@ namespace ProyectoMetaCapital.Formularios
 
 					cmd.ExecuteNonQuery();
 
-					// BUG CORREGIDO: typo "Cliete" → "Cliente"
 					MessageBox.Show("Cliente registrado correctamente.", "Éxito",
 						MessageBoxButtons.OK, MessageBoxIcon.Information);
 				}
 				else
 				{
 					// ACTUALIZAR
-					// BUG CORREGIDO: tenía @Nombres duplicado y faltaba @Id
 					cmd = new SqlCommand(
 						"UPDATE Clientes SET Nombres = @Nombres, Apellidos = @Apellidos, " +
 						"Email = @Email, Telefono = @Telefono, PerfilRiesgo = @Perfil, " +
@@ -194,7 +187,7 @@ namespace ProyectoMetaCapital.Formularios
 					cmd.Parameters.AddWithValue("@Telefono", txtTelefono.Text.Trim());
 					cmd.Parameters.AddWithValue("@Perfil", cmbPerfil.SelectedItem.ToString());
 					cmd.Parameters.AddWithValue("@Activo", chkActivo.Checked ? 1 : 0);
-					cmd.Parameters.AddWithValue("@Id", idClienteActual); // BUG CORREGIDO: faltaba
+					cmd.Parameters.AddWithValue("@Id", idClienteActual); 
 
 					cmd.ExecuteNonQuery();
 					MessageBox.Show("Cliente actualizado correctamente.", "Éxito",

@@ -1,10 +1,4 @@
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Diagnostics.Contracts;
-using System.Drawing.Drawing2D;
-using System.Text;
 using System.Windows.Forms;
 using Microsoft.Data.SqlClient;
 using ProyectoMetaCapital.Clases;
@@ -34,33 +28,69 @@ namespace ProyectoMetaCapital.Formularios
 			try
 			{
 				int idUsuario = 0;
+				int idCliente = 0;
 				string nombreUsuario = "";
+				string rol = "";
 				bool loginOk = false;
 
-				using (SqlConnection conn = ConexionDB.ObtenerConexion())
+				using (var conn = ConexionDB.ObtenerConexion())
 				{
 					conn.Open();
 
-					// Solo columnas que existen: IdUsuario y NombreUsuario
-					string sql = "SELECT IdUsuario, NombreUsuario FROM Usuarios " +
-					             "WHERE Email = @Email AND Contraseña = @Contraseña AND Activo = 1";
+					// Buscamos el usuario por email y contraseña
+					string sql = "SELECT IdUsuario, NombreUsuario, Rol, Email " +
+								 "FROM Usuarios " +
+								 "WHERE Email = @Email AND Contraseña = @Contraseña AND Activo = 1";
 
-					using (SqlCommand cmd = new SqlCommand(sql, conn))
+					using (var cmd = new SqlCommand(sql, conn))
 					{
 						cmd.Parameters.AddWithValue("@Email", email);
 						cmd.Parameters.AddWithValue("@Contraseña", contraseña);
 
-						using (SqlDataReader reader = cmd.ExecuteReader())
+						using (var reader = cmd.ExecuteReader())
 						{
 							if (reader.Read())
 							{
-								idUsuario     = Convert.ToInt32(reader["IdUsuario"]);
+								idUsuario = Convert.ToInt32(reader["IdUsuario"]);
 								nombreUsuario = reader["NombreUsuario"].ToString();
-								loginOk       = true;
+								rol = reader["Rol"].ToString();
+								loginOk = true;
 							}
 						}
 					}
 
+					if (loginOk)
+					{
+						int idClienteDirecto = 0;
+
+						// Primero intentamos leer IdCliente desde la columna directa (si ya existe)
+						try
+						{
+							using var cmdId = new SqlCommand(
+								"SELECT ISNULL(IdCliente, 0) FROM Usuarios WHERE IdUsuario = @Id", conn);
+							cmdId.Parameters.AddWithValue("@Id", idUsuario);
+							var resId = cmdId.ExecuteScalar();
+							if (resId != null && resId != DBNull.Value)
+								idClienteDirecto = Convert.ToInt32(resId);
+						}
+						catch { /* columna aún no existe, ignoramos */ }
+
+						// Si no encontramos por columna directa, buscamos el cliente por email
+						if (idClienteDirecto == 0)
+						{
+							using var cmdCli = new SqlCommand(
+								"SELECT ISNULL(IdCliente, 0) FROM Clientes WHERE Email = @Email AND Activo = 1", conn);
+							cmdCli.Parameters.AddWithValue("@Email", email);
+							var res = cmdCli.ExecuteScalar();
+							idCliente = (res != null && res != DBNull.Value) ? Convert.ToInt32(res) : 0;
+						}
+						else
+						{
+							idCliente = idClienteDirecto;
+						}
+					}
+
+					// Registramos el acceso en el log si el usuario existe
 					if (idUsuario > 0)
 						RegistrarAcceso(conn, idUsuario, loginOk,
 							loginOk ? "Acceso exitoso" : "Contraseña incorrecta");
@@ -68,9 +98,12 @@ namespace ProyectoMetaCapital.Formularios
 
 				if (loginOk)
 				{
-					UsuarioSesion.IdUsuario        = idUsuario;
-					UsuarioSesion.NombreUsuario    = nombreUsuario;
-					UsuarioSesion.Rol              = "Admin"; // tabla no tiene columna Rol
+					// Guardamos los datos del usuario en la sesión global
+					UsuarioSesion.IdUsuario = idUsuario;
+					UsuarioSesion.IdCliente = idCliente;
+					UsuarioSesion.NombreUsuario = nombreUsuario;
+					UsuarioSesion.Rol = rol;
+					UsuarioSesion.Email = email;
 					UsuarioSesion.HaSesionIniciada = true;
 
 					var dash = new FrmDashboard();
@@ -89,22 +122,76 @@ namespace ProyectoMetaCapital.Formularios
 			catch (Exception ex)
 			{
 				MessageBox.Show("Error al conectar con la base de datos:\n\n" + ex.Message,
-						"Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+					"Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
 			}
 		}
 
+		// Guarda un registro en el log cada vez que alguien intenta entrar
 		private void RegistrarAcceso(SqlConnection conn, int idUsuario, bool exitoso, string detalle)
 		{
 			try
 			{
-				string sql = @"INSERT INTO LogAccesos (IdUsuario, Exitoso, Detalle) VALUES (@Id, @Exitoso, @Detalle)";
-				using SqlCommand cmd = new SqlCommand(sql, conn);
+				string sql = "INSERT INTO LogAccesos (IdUsuario, Exitoso, Detalle) VALUES (@Id, @Exitoso, @Detalle)";
+				using var cmd = new SqlCommand(sql, conn);
 				cmd.Parameters.AddWithValue("@Id", idUsuario);
 				cmd.Parameters.AddWithValue("@Exitoso", exitoso ? 1 : 0);
 				cmd.Parameters.AddWithValue("@Detalle", detalle);
 				cmd.ExecuteNonQuery();
 			}
-			catch { }
+			catch { /* si el log falla no bloqueamos el login */ }
+		}
+
+		//recuperación de contraseña cuando el usuario hace clic en el link
+		private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+		{
+			string email = txtUsuario.Text.Trim();
+
+			// Pedimos el email si no lo escribieron antes
+			if (string.IsNullOrEmpty(email))
+			{
+				MessageBox.Show(
+					"Escriba su correo en el campo 'Usuario' y luego haga clic en '¿Olvidó su contraseña?'.",
+					"Recuperar contraseña", MessageBoxButtons.OK, MessageBoxIcon.Information);
+				txtUsuario.Focus();
+				return;
+			}
+
+			try
+			{
+				using var conn = ConexionDB.ObtenerConexion();
+				conn.Open();
+
+				// Verificamos que el correo exista y esté activo
+				using var cmd = new SqlCommand(
+					"SELECT IdUsuario, NombreUsuario FROM Usuarios WHERE Email = @Email AND Activo = 1", conn);
+				cmd.Parameters.AddWithValue("@Email", email);
+				using var reader = cmd.ExecuteReader();
+
+				if (!reader.Read())
+				{
+					MessageBox.Show(
+						"No se encontró ninguna cuenta activa con ese correo.",
+						"Correo no encontrado", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+					return;
+				}
+
+				int idUsuario = Convert.ToInt32(reader["IdUsuario"]);
+				string nombre = reader["NombreUsuario"].ToString();
+				reader.Close();
+
+				// Generamos el código de 6 dígitos con expiración de 15 minutos
+				string token = new Random().Next(100000, 999999).ToString();
+				DateTime expira = DateTime.Now.AddMinutes(15);
+
+				// Abrimos el formulario de recuperación que muestra el código y permite cambiarlo
+				var dlg = new FrmRecuperarContrasena(idUsuario, nombre, token, expira);
+				dlg.ShowDialog();
+			}
+			catch (Exception ex)
+			{
+				MessageBox.Show("Error al procesar la solicitud:\n" + ex.Message,
+					"Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+			}
 		}
 
 		private void FrmLogin_Load(object sender, EventArgs e) { }
